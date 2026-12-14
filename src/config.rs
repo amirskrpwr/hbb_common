@@ -2770,6 +2770,10 @@ fn is_option_can_save(
 
 #[inline]
 pub fn is_incoming_only() -> bool {
+    // Compiled into the client build. A custom.txt beside the binary cannot turn it off.
+    if cfg!(feature = "incoming-only") {
+        return true;
+    }
     HARD_SETTINGS
         .read()
         .unwrap()
